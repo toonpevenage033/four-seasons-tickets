@@ -337,10 +337,10 @@ test("staff management revokes sessions, logout revokes, CSRF is blocked", async
     method: "POST", cookie: adminCookie, headers: { Origin: "https://attacker.invalid" }, body: {}
   });
   assert.equal(denied.status, 403);
-  const allowed = await request("/api/admin/logout", {
-    method: "POST", headers: { Origin: "https://koortsevents.nl" }
-  });
-  assert.notEqual(allowed.status, 403);
+  for (const allowedOrigin of ["https://koortsevents.nl", "https://four-seasons-tickets.onrender.com"]) {
+    const allowed = await request("/api/admin/logout", { method: "POST", headers: { Origin: allowedOrigin } });
+    assert.notEqual(allowed.status, 403);
+  }
   const changed = await request(`/api/admin/users/${staffId}`, { method: "PATCH", cookie: adminCookie, body: { active: false } });
   assert.equal(changed.status, 204);
   assert.equal((await request("/api/staff/events", { bearer: staffToken })).status, 401);

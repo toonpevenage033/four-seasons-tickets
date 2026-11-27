@@ -5,7 +5,7 @@ const schema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
   BASE_URL: z.url().default("http://localhost:3000"),
-  ALLOWED_ORIGINS: z.string().default("https://koortsevents.nl,https://www.koortsevents.nl"),
+  ALLOWED_ORIGINS: z.string().default("https://koortsevents.nl,https://www.koortsevents.nl,https://four-seasons-tickets.onrender.com"),
   DB_DRIVER: z.enum(["pg", "pglite"]).default("pg"),
   DATABASE_URL: z.string().optional(),
   DATABASE_SSL: boolean.default(false),
