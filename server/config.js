@@ -5,6 +5,7 @@ const schema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
   BASE_URL: z.url().default("http://localhost:3000"),
+  ALLOWED_ORIGINS: z.string().default("https://koortsevents.nl,https://www.koortsevents.nl"),
   DB_DRIVER: z.enum(["pg", "pglite"]).default("pg"),
   DATABASE_URL: z.string().optional(),
   DATABASE_SSL: boolean.default(false),
@@ -25,6 +26,14 @@ export function loadConfig(env = process.env) {
     throw new Error("BASE_URL moet alleen een origin bevatten (zonder pad, query of inloggegevens).");
   }
   c.BASE_URL = base.origin;
+  const extraOrigins = c.ALLOWED_ORIGINS.split(",").map(s => s.trim()).filter(Boolean).map(value => {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.origin !== value.replace(/\/$/, "")) {
+      throw new Error("ALLOWED_ORIGINS moet kommagescheiden HTTPS-origins bevatten (zonder pad).");
+    }
+    return url.origin;
+  });
+  c.ALLOWED_ORIGINS = [...new Set([c.BASE_URL, ...extraOrigins])];
   const local = ["localhost", "127.0.0.1", "[::1]"].includes(base.hostname);
   if (base.protocol !== "https:" && !(local && c.NODE_ENV !== "production" && base.protocol === "http:")) {
     throw new Error("BASE_URL moet HTTPS gebruiken, behalve lokaal tijdens ontwikkeling.");

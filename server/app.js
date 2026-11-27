@@ -55,7 +55,7 @@ export function createApp({ db, config, payments, mailer }) {
   app.use(express.urlencoded({ extended: false, limit: "4kb" }));
   app.use((req, _res, next) => {
     if (["POST", "PUT", "DELETE", "PATCH"].includes(req.method) && req.path !== "/api/payments/webhook") {
-      if (req.headers.origin && req.headers.origin !== config.BASE_URL) {
+      if (req.headers.origin && !config.ALLOWED_ORIGINS.includes(req.headers.origin)) {
         return next(new HttpError(403, "ORIGIN_DENIED", "Dit verzoek is niet toegestaan vanaf deze website."));
       }
       if (req.headers["sec-fetch-site"] === "cross-site") {
