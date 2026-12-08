@@ -317,6 +317,17 @@ button:disabled { opacity: 0.6; cursor: wait; }
 
 .event-card .event-meta { color: var(--text-muted); font-size: 0.95rem; }
 
+.date-whisper {
+  display: block;
+  align-self: flex-end;
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-align: right;
+}
+
 .badge {
   display: inline-block;
   align-self: flex-start;

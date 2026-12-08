@@ -106,6 +106,14 @@ test("homepage links directly to party enquiries and website copy has no long da
   }
 });
 
+test("next event has a discreet January 23 teaser on both public pages", async () => {
+  for (const page of ["/", "/evenementen.html"]) {
+    const response = await request(page);
+    assert.equal(response.status, 200);
+    assert.match(response.data, /class="date-whisper" aria-label="23 januari">23\.01<\/span>/);
+  }
+});
+
 test("configuration refuses unsafe production, live and mock combinations", () => {
   assert.throws(() => loadConfig({ NODE_ENV: "production", DB_DRIVER: "pglite" }), /HTTPS|PostgreSQL/);
   assert.throws(() => loadConfig({ DB_DRIVER: "pglite", PAYMENT_PROVIDER: "mock", BASE_URL: "https://example.com" }), /uitsluitend/);
