@@ -317,16 +317,16 @@ button:disabled { opacity: 0.6; cursor: wait; }
 
 .event-card .event-meta { color: var(--text-muted); font-size: 0.95rem; }
 
-.date-whisper {
+.event-banner {
   display: block;
-  align-self: flex-end;
-  margin-top: 0.5rem;
-  color: var(--text-muted);
-  font-size: 0.65rem;
-  font-weight: 400;
-  letter-spacing: 0.25em;
-  text-align: right;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
 }
+
+.event-launch { border-color: var(--accent-2); }
+.tickable-shop { display: block; width: 100%; height: 85vh; min-height: 650px; border: 0; border-radius: var(--radius); background: white; }
+.ticket-shop-intro { margin-bottom: 1.5rem; }
 
 .badge {
   display: inline-block;

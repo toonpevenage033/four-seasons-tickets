@@ -1,8 +1,5 @@
 // === TICKABLE TICKETSHOP ===
-// Plak hier de Tickable-shoplink zodra de verkoop live mag, bijvoorbeeld:
-//   const TICKET_SHOP_URL = "https://shop.tickable.nl/koorts";
-// Zolang dit leeg is ("") toont de site "Tickets binnenkort beschikbaar".
-const TICKET_SHOP_URL = "";
+const TICKET_SHOP_URL = "https://koorts-events.tickable.nl/koorts-events-new-wave-edition";
 
 const euro = cents => new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" }).format(cents / 100);
 const statusElement = document.querySelector("#page-status");
@@ -55,6 +52,9 @@ async function loadEventCards() {
 async function checkoutPage() {
   const form = document.querySelector("#checkout-form");
   if (!form) return;
+  if (!new URLSearchParams(location.search).has("event")) return;
+  document.querySelector("#tickable-tickets").hidden = true;
+  statusElement.hidden = false;
   const { events } = await api("/api/events");
   const event = events.find(e => e.id === new URLSearchParams(location.search).get("event"));
   if (!event) throw new Error("Dit evenement is niet beschikbaar voor ticketverkoop.");

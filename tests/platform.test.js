@@ -106,12 +106,26 @@ test("homepage links directly to party enquiries and website copy has no long da
   }
 });
 
-test("next event has a discreet January 23 teaser on both public pages", async () => {
+test("NEW WAVE launch promotes ticket sales with the banner and event details", async () => {
   for (const page of ["/", "/evenementen.html"]) {
     const response = await request(page);
     assert.equal(response.status, 200);
-    assert.match(response.data, /class="date-whisper" aria-label="23 januari">23\.01<\/span>/);
+    assert.match(response.data, /images\/new-wave-banner\.jpg/);
+    assert.match(response.data, /23 januari 2027/);
+    assert.match(response.data, /21:00 tot 01:00/);
+    assert.match(response.data, /15\+/);
+    assert.match(response.data, /Ninochello/);
+    assert.match(response.data, /href="tickets\.html"/);
+    assert.doesNotMatch(response.data, /date-whisper|Tickets binnenkort beschikbaar|is coming/);
   }
+  const tickets = await request("/tickets.html");
+  assert.equal(tickets.status, 200);
+  assert.match(tickets.data, /<iframe src="https:\/\/koorts-events\.tickable\.nl\/koorts-events-new-wave-edition"/);
+  assert.match(tickets.data, /href="https:\/\/koorts-events\.tickable\.nl\/koorts-events-new-wave-edition"/);
+  assert.match(tickets.headers.get("content-security-policy"), /frame-src https:\/\/koorts-events\.tickable\.nl(?:;|$)/);
+  const banner = await request("/images/new-wave-banner.jpg");
+  assert.equal(banner.status, 200);
+  assert.match(banner.headers.get("content-type"), /image\/jpeg/);
 });
 
 test("configuration refuses unsafe production, live and mock combinations", () => {

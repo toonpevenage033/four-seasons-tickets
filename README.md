@@ -4,6 +4,16 @@ Bedrijfswebsite, ticketbackend en besloten native scanapp voor Android en iPhone
 De crème/zwart/rode huisstijl gebruikt de aangeleverde logo's.
 De oude ticketdatabase wordt **niet** gebruikt.
 
+## Publieke ticketverkoop
+
+NEW WAVE (23 januari 2027, Fort 33) verkoopt via
+[Tickable](https://koorts-events.tickable.nl/koorts-events-new-wave-edition).
+De homepage en evenementenpagina verwijzen naar `tickets.html`, met een ingebouwde
+shop en een directe link als alternatief. De iframe heeft een eigen scrollbar;
+er wordt geen extern embed-script geladen. De CSP staat alleen deze Tickable-host
+toe als frame. `TICKET_SHOP_URL` in `js/tickets.js` voorkomt dat backend-evenementen
+de publieke aankondiging vervangen. Bestaande checkoutlinks met `?event=` blijven werken.
+
 ## Status en veilige standaard
 
 - De publieke website toont geen testevenementen.

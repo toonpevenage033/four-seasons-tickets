@@ -43,6 +43,7 @@ export function createApp({ db, config, payments, mailer }) {
       "script-src": ["'self'"], "style-src": ["'self'", "https://fonts.googleapis.com"],
       "font-src": ["'self'", "https://fonts.gstatic.com"], "img-src": ["'self'", "data:"],
       "connect-src": ["'self'"], "form-action": ["'self'"],
+      "frame-src": ["https://koorts-events.tickable.nl"],
       "upgrade-insecure-requests": config.NODE_ENV === "production" ? [] : null
     } },
     strictTransportSecurity: config.NODE_ENV === "production" ? undefined : false
