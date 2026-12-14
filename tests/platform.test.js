@@ -113,6 +113,7 @@ test("NEW WAVE launch promotes ticket sales with the banner and event details", 
     assert.match(response.data, /images\/new-wave-banner\.jpg/);
     assert.match(response.data, /23 januari 2027/);
     assert.match(response.data, /21:00 tot 01:00/);
+    assert.match(response.data, /De deuren sluiten om 22:30/);
     assert.match(response.data, /15\+/);
     assert.match(response.data, /Ninochello/);
     assert.match(response.data, /href="tickets\.html"/);
@@ -120,6 +121,7 @@ test("NEW WAVE launch promotes ticket sales with the banner and event details", 
   }
   const tickets = await request("/tickets.html");
   assert.equal(tickets.status, 200);
+  assert.match(tickets.data, /De deuren sluiten om 22:30/);
   assert.match(tickets.data, /<iframe src="https:\/\/koorts-events\.tickable\.nl\/koorts-events-new-wave-edition"/);
   assert.match(tickets.data, /href="https:\/\/koorts-events\.tickable\.nl\/koorts-events-new-wave-edition"/);
   assert.match(tickets.headers.get("content-security-policy"), /frame-src https:\/\/koorts-events\.tickable\.nl(?:;|$)/);
