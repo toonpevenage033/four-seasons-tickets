@@ -86,7 +86,7 @@ export function createService(db, config, payments, mailer) {
 
   async function manualTestTickets(input) {
     const order = await reserveOrder(input, true, true);
-    return { orderUrl: `/bestelling.html#${order.access_token}`, isTest: true };
+    return { orderUrl: `/bestelling#${order.access_token}`, isTest: true };
   }
 
   async function checkout(input, isAdmin = false) {
@@ -200,7 +200,7 @@ export function createService(db, config, payments, mailer) {
           "SELECT o.*,e.title FROM orders o JOIN events e ON e.id=o.event_id WHERE o.id=$1", [job.order_id]
         );
         if (order.status !== "paid") return;
-        const link = `${config.BASE_URL}/bestelling.html#${order.access_token}`;
+        const link = `${config.BASE_URL}/bestelling#${order.access_token}`;
         const html = `<h1>${order.is_test ? "TEST: " : ""}${escapeHtml(order.title)}</h1>
           <p>Hoi ${escapeHtml(order.buyer_name)}, je betaling is bevestigd.</p>
           <p><a href="${escapeHtml(link)}">Bekijk je ${order.quantity} ticket(s) en QR-codes</a>.</p>

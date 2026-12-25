@@ -8,7 +8,7 @@ De oude ticketdatabase wordt **niet** gebruikt.
 
 NEW WAVE (23 januari 2027, Fort 33) verkoopt via
 [Tickable](https://koorts-events.tickable.nl/koorts-events-new-wave-edition).
-De homepage en evenementenpagina verwijzen naar `tickets.html`, met een ingebouwde
+De homepage en evenementenpagina verwijzen naar `/ticket`, met een ingebouwde
 shop en een directe link als alternatief. De iframe heeft een eigen scrollbar;
 er wordt geen extern embed-script geladen. De CSP staat alleen deze Tickable-host
 toe als frame. `TICKET_SHOP_URL` in `js/tickets.js` voorkomt dat backend-evenementen
@@ -65,8 +65,11 @@ npm start
 ```
 
 - Website: <http://localhost:3000>
-- Beheer: <http://localhost:3000/beheer.html>
+- Beheer: <http://localhost:3000/beheer>
 - Healthcheck: <http://localhost:3000/api/health>
+
+Publieke pagina's gebruiken korte URL's zoals `/evenementen`, `/fotos` en
+`/ticket`. Oude `.html`-adressen blijven werken en verwijzen door naar de korte URL.
 
 De lokale database staat in de genegeerde map `.local/development` en blijft na
 herstart bestaan. Dit is uitsluitend nieuwe ontwikkeldata, niet de oude feestdata.

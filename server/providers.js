@@ -42,7 +42,7 @@ export function createPayments(config, db) {
           amount: { currency: "EUR", value: (order.amount_cents / 100).toFixed(2) },
           method: "ideal",
           description: `KOORTS-EVENTS ${order.id}`,
-          redirectUrl: `${config.BASE_URL}/bestelling.html#${accessToken}`,
+          redirectUrl: `${config.BASE_URL}/bestelling#${accessToken}`,
           webhookUrl: `${config.BASE_URL}/api/payments/webhook`,
           metadata: { orderId: order.id }
         })

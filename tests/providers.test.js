@@ -25,7 +25,7 @@ test("Mollie integration uses server-side amount, stable idempotency and webhook
   assert.deepEqual(body.amount, { currency: "EUR", value: "29.50" });
   assert.equal(body.method, "ideal");
   assert.equal(body.webhookUrl, "https://tickets.example.com/api/payments/webhook");
-  assert.equal(body.redirectUrl, "https://tickets.example.com/bestelling.html#private-order-token");
+  assert.equal(body.redirectUrl, "https://tickets.example.com/bestelling#private-order-token");
   assert.deepEqual(body.metadata, { orderId: order.id });
 });
 

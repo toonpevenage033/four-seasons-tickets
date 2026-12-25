@@ -40,7 +40,7 @@ async function loadEventCards() {
       card.className = "event-card";
       card.append(text("h3", event.title), text("p", `${new Date(event.startsAt).toLocaleString("nl-NL")} · ${event.location}`), text("p", euro(event.priceCents)));
       const link = text("a", "Koop tickets", "btn btn-primary");
-      link.href = `tickets.html?event=${encodeURIComponent(event.id)}`;
+      link.href = `/ticket?event=${encodeURIComponent(event.id)}`;
       card.append(link);
       return card;
     }));
@@ -155,7 +155,7 @@ async function devPaymentPage() {
   if (!/^mock_[A-Za-z0-9_-]{43}$/.test(id)) throw new Error("Ongeldige lokale testbetaling.");
   const { orderToken, payment } = await api(`/api/dev/payments/${id}`);
   const link = document.querySelector("#dev-order-link");
-  link.href = `bestelling.html#${orderToken}`;
+  link.href = `/bestelling#${orderToken}`;
   link.hidden = false;
   statusElement.textContent = `TEST: ${euro(payment.amountCents)} · status: ${payment.status}`;
   actions.hidden = payment.status !== "open";

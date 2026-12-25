@@ -235,10 +235,26 @@ export function createApp({ db, config, payments, mailer }) {
   for (const dir of ["css", "js", "images"]) {
     app.use(`/${dir}`, express.static(`${root}/${dir}`, { dotfiles: "deny", index: false }));
   }
-  const pages = ["index", "evenementen", "fotos", "over-ons", "contact", "feest-aanvragen", "scanner-privacy", "tickets", "bestelling", "beheer"];
-  if (config.PAYMENT_PROVIDER === "mock") pages.push("dev-payment");
-  app.get("/", (_req, res) => res.sendFile(`${root}/index.html`));
-  for (const name of pages) app.get(`/${name}.html`, (_req, res) => res.sendFile(`${root}/${name}.html`));
+  const pages = [
+    { file: "index", path: "/" },
+    { file: "evenementen", path: "/evenementen" },
+    { file: "fotos", path: "/fotos" },
+    { file: "over-ons", path: "/over-ons" },
+    { file: "contact", path: "/contact" },
+    { file: "feest-aanvragen", path: "/feest-aanvragen" },
+    { file: "scanner-privacy", path: "/privacy" },
+    { file: "tickets", path: "/ticket" },
+    { file: "bestelling", path: "/bestelling" },
+    { file: "beheer", path: "/beheer" }
+  ];
+  if (config.PAYMENT_PROVIDER === "mock") pages.push({ file: "dev-payment", path: "/dev-payment" });
+  for (const { file, path } of pages) {
+    app.get(path, (_req, res) => res.sendFile(`${root}/${file}.html`));
+    app.get(`/${file}.html`, (req, res) => {
+      const suffix = req.originalUrl.slice(req.path.length);
+      res.redirect(308, `${path}${suffix}`);
+    });
+  }
   app.use((_req, _res, next) => next(new HttpError(404, "NOT_FOUND", "Pagina niet gevonden.")));
   app.use((err, _req, res, _next) => {
     const status = err instanceof HttpError ? err.status : err.type === "entity.parse.failed" ? 400 : err.status === 413 ? 413 : 500;

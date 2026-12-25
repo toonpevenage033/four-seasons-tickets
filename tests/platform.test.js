@@ -74,17 +74,17 @@ beforeEach(async () => {
 });
 
 test("scanner privacy policy is publicly accessible and linked from public pages", async () => {
-  const policy = await request("/scanner-privacy.html");
+  const policy = await request("/privacy");
   assert.equal(policy.status, 200);
   assert.match(policy.headers.get("content-type"), /text\/html/);
   assert.match(policy.data, /Privacyverklaring/);
   assert.match(policy.data, /koortsevents@gmail\.com/);
   assert.match(policy.data, /Tickable/);
   assert.match(policy.data, /geen automatische verwijdertermijn/);
-  for (const page of ["/", "/contact.html"]) {
+  for (const page of ["/", "/contact"]) {
     const response = await request(page);
     assert.equal(response.status, 200);
-    assert.match(response.data, /href="scanner-privacy\.html"/);
+    assert.match(response.data, /href="\/privacy"/);
   }
 });
 
@@ -93,10 +93,10 @@ test("homepage links directly to party enquiries and website copy has no long da
   assert.equal(home.status, 200);
   const hero = home.data.match(/<div class="hero-actions">([\s\S]*?)<\/div>/);
   assert.ok(hero);
-  assert.match(hero[1], /href="evenementen\.html"/);
-  assert.match(hero[1], /href="fotos\.html"/);
-  assert.match(hero[1], /href="feest-aanvragen\.html" class="btn btn-outline">Boek hier je feest<\/a>/);
-  const enquiry = await request("/feest-aanvragen.html");
+  assert.match(hero[1], /href="\/evenementen"/);
+  assert.match(hero[1], /href="\/fotos"/);
+  assert.match(hero[1], /href="\/feest-aanvragen" class="btn btn-outline">Boek hier je feest<\/a>/);
+  const enquiry = await request("/feest-aanvragen");
   assert.equal(enquiry.status, 200);
   assert.match(enquiry.data, /id="party-form"/);
   const root = new URL("../", import.meta.url);
@@ -106,8 +106,25 @@ test("homepage links directly to party enquiries and website copy has no long da
   }
 });
 
+test("clean page paths are canonical and legacy HTML paths redirect while preserving queries", async () => {
+  for (const [legacyPath, cleanPath] of [
+    ["/index.html", "/"],
+    ["/fotos.html?album=old", "/fotos?album=old"],
+    ["/tickets.html?event=123", "/ticket?event=123"],
+    ["/scanner-privacy.html", "/privacy"],
+    ["/bestelling.html", "/bestelling"]
+  ]) {
+    const response = await request(legacyPath, { redirect: "manual" });
+    assert.equal(response.status, 308, legacyPath);
+    assert.equal(response.headers.get("location"), cleanPath, legacyPath);
+  }
+  for (const page of ["/", "/evenementen", "/fotos", "/over-ons", "/contact", "/ticket", "/privacy"]) {
+    assert.equal((await request(page)).status, 200, page);
+  }
+});
+
 test("NEW WAVE launch promotes ticket sales with the banner and event details", async () => {
-  for (const page of ["/", "/evenementen.html"]) {
+  for (const page of ["/", "/evenementen"]) {
     const response = await request(page);
     assert.equal(response.status, 200);
     assert.match(response.data, /images\/new-wave-banner\.jpg/);
@@ -116,13 +133,13 @@ test("NEW WAVE launch promotes ticket sales with the banner and event details", 
     assert.match(response.data, /De deuren sluiten om 22:30/);
     assert.match(response.data, /15\+/);
     assert.match(response.data, /Ninochello/);
-    assert.match(response.data, /href="tickets\.html"/);
+    assert.match(response.data, /href="\/ticket"/);
     assert.match(response.data, /Nu <strong>€ 15,00<\/strong> <span>in plaats van <s>€ 19,50<\/s><\/span>/);
     assert.match(response.data, /data-deadline="2026-12-26T23:00:00\+01:00"/);
     assert.match(response.data, /data-countdown-seconds/);
     assert.doesNotMatch(response.data, /date-whisper|Tickets binnenkort beschikbaar|is coming/);
   }
-  const tickets = await request("/tickets.html");
+  const tickets = await request("/ticket");
   assert.equal(tickets.status, 200);
   assert.match(tickets.data, /De deuren sluiten om 22:30/);
   assert.match(tickets.data, /Nu <strong>€ 15,00<\/strong> <span>in plaats van <s>€ 19,50<\/s><\/span>/);

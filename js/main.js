@@ -24,9 +24,10 @@
 
 // ---------- Actieve pagina markeren in het menu ----------
 (function () {
-  const current = location.pathname.split("/").pop() || "index.html";
+  const current = location.pathname.split("/").filter(Boolean).pop() || "";
   document.querySelectorAll(".nav-menu a").forEach((a) => {
-    if (a.getAttribute("href") === current) a.classList.add("active");
+    const path = new URL(a.href).pathname.split("/").filter(Boolean).pop() || "";
+    if (path === current) a.classList.add("active");
   });
 })();
 
