@@ -162,7 +162,6 @@ button:disabled { opacity: 0.6; cursor: wait; }
   margin-top: 0.75rem;
   color: var(--text);
   font-weight: 700;
-  border-bottom-color: var(--accent-2);
 }
 
 .nav-menu a.nav-featured:hover {
@@ -171,6 +170,7 @@ button:disabled { opacity: 0.6; cursor: wait; }
 
 .nav-menu a.nav-featured.active {
   color: var(--accent-2);
+  border-bottom-color: var(--accent-2);
 }
 
 .nav-menu a.nav-featured:hover,
