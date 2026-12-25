@@ -30,6 +30,43 @@
   });
 })();
 
+// ---------- Tijdelijke NEW WAVE-kerstkorting ----------
+(function () {
+  const banners = document.querySelectorAll("[data-countdown]");
+  if (!banners.length) return;
+
+  banners.forEach((banner) => {
+    const deadline = new Date(banner.dataset.deadline).getTime();
+    const parts = {
+      days: banner.querySelector("[data-countdown-days]"),
+      hours: banner.querySelector("[data-countdown-hours]"),
+      minutes: banner.querySelector("[data-countdown-minutes]"),
+      seconds: banner.querySelector("[data-countdown-seconds]"),
+    };
+
+    function update() {
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) {
+        banner.hidden = true;
+        return false;
+      }
+
+      const seconds = Math.floor(remaining / 1000);
+      parts.days.textContent = String(Math.floor(seconds / 86400)).padStart(2, "0");
+      parts.hours.textContent = String(Math.floor((seconds % 86400) / 3600)).padStart(2, "0");
+      parts.minutes.textContent = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+      parts.seconds.textContent = String(seconds % 60).padStart(2, "0");
+      return true;
+    }
+
+    if (update()) {
+      const timer = window.setInterval(() => {
+        if (!update()) window.clearInterval(timer);
+      }, 1000);
+    }
+  });
+})();
+
 // ---------- Fotogalerij (alleen op fotos.html) ----------
 // Voeg je foto's toe aan images/galerij/ en zet de bestandsnamen
 // in de GALERIJ-lijst in fotos.html.
