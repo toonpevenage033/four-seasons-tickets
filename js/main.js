@@ -123,10 +123,28 @@
 (function () {
   const form = document.querySelector("#party-form");
   if (!form) return;
+  const typeSelect = form.elements.soort;
+  const otherPartyField = form.querySelector("[data-other-party-field]");
+  const otherPartyDetails = form.elements.soort_ander;
+
+  function updateOtherPartyField() {
+    const show = typeSelect.value === "Anders";
+    otherPartyField.hidden = !show;
+    otherPartyDetails.required = show;
+    otherPartyDetails.setCustomValidity(show && !otherPartyDetails.value.trim()
+      ? "Vul een toelichting in."
+      : "");
+  }
+
+  typeSelect.addEventListener("change", updateOtherPartyField);
+  otherPartyDetails.addEventListener("input", updateOtherPartyField);
+  updateOtherPartyField();
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const v = (name) => (form.elements[name].value || "").trim();
     const soort = v("soort");
+    const otherPartyDetailsText = soort === "Anders" ? v("soort_ander") : "";
     const regels = [
       "Hoi KOORTS-EVENTS,",
       "",
@@ -136,6 +154,7 @@
       "E-mail: " + v("email"),
       v("telefoon") ? "Telefoon: " + v("telefoon") : null,
       "Soort feest: " + soort,
+      otherPartyDetailsText ? "Toelichting: " + otherPartyDetailsText : null,
       v("datum") ? "Gewenste datum: " + v("datum") : "Gewenste datum: nog open",
       v("gasten") ? "Aantal gasten: ±" + v("gasten") : null,
       "Locatie: " + v("locatie"),

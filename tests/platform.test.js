@@ -104,6 +104,8 @@ test("homepage links directly to party enquiries and website copy has no long da
   const enquiry = await request("/feest-aanvragen");
   assert.equal(enquiry.status, 200);
   assert.match(enquiry.data, /id="party-form"/);
+  assert.match(enquiry.data, /data-other-party-field hidden/);
+  assert.match(enquiry.data, /name="soort_ander"/);
   const root = new URL("../", import.meta.url);
   const pages = (await readdir(root)).filter(name => name.endsWith(".html"));
   for (const file of [...pages, "js/main.js", "js/tickets.js", "js/admin.js", "server/service.js", "server/cli.js"]) {
