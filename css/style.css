@@ -158,6 +158,13 @@ button:disabled { opacity: 0.6; cursor: wait; }
   padding-left: 0.5rem;
 }
 
+.nav-menu a.nav-featured {
+  margin-top: 0.75rem;
+  color: var(--accent-2);
+  font-weight: 700;
+  border-bottom-color: var(--accent-2);
+}
+
 .nav-overlay {
   position: fixed;
   inset: 0;

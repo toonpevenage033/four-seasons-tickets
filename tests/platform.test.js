@@ -91,6 +91,11 @@ test("scanner privacy policy is publicly accessible and linked from public pages
 test("homepage links directly to party enquiries and website copy has no long dashes", async () => {
   const home = await request("/");
   assert.equal(home.status, 200);
+  for (const page of ["/", "/evenementen", "/fotos", "/over-ons", "/contact", "/ticket", "/feest-aanvragen"]) {
+    const response = await request(page);
+    assert.equal(response.status, 200, page);
+    assert.match(response.data, /href="\/feest-aanvragen" class="nav-featured">Eigen feest\? Wij regelen het<\/a>/, page);
+  }
   const hero = home.data.match(/<div class="hero-actions">([\s\S]*?)<\/div>/);
   assert.ok(hero);
   assert.match(hero[1], /href="\/evenementen"/);
